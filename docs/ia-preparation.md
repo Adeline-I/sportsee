@@ -10,6 +10,15 @@ L'API prévue au départ était celle de Mistral. Au moment du projet, obtenir u
 
 ## 1. En bref
 
+- **C'est faisable.** Le prototype fonctionne : à partir des séances passées, de l'objectif et des disponibilités, l'IA renvoie un plan sur 6 semaines avec les dates, les distances, les durées et des conseils alimentaires.
+- **Le temps nécessaire : 32 à 40 h** pour l'intégrer dans SportSee, sans l'enregistrement des plans, qui demande une évolution du back-end (voir la partie 8).
+- **Le coût : environ 0,25 centime de dollar par plan.** L'offre payante est obligatoire pour proposer la fonctionnalité au public en Europe (voir la partie 2).
+- **Les principales limites :**
+  - l'IA respecte bien les jours, les durées et le ton demandé, mais ses calculs ne sont pas fiables : au début du plan, elle dépasse la charge habituelle de l'utilisateur ;
+  - la même demande ne donne pas toujours la même réponse ;
+  - le plan n'est pas un avis médical, et la fonctionnalité doit être fermée aux moins de 18 ans (voir la partie 7).
+- **Pour des plans plus fiables**, une piste est que l'application calcule les séances et que l'IA écrive seulement les textes (voir la partie 8).
+
 ## 2. L'API utilisée
 
 ### Le modèle
@@ -51,6 +60,8 @@ La clé est rangée dans l'environnement Postman « Gemini », dans la variabl
 Elle est envoyée automatiquement avec chaque requête, dans le header `x-goog-api-key`. Ce réglage est fait une seule fois, sur la collection.
 
 ![Authentification de la collection avec le header x-goog-api-key](captures/authorization.png)
+
+<div style="page-break-before: always;"></div>
 
 ## 3. La requête
 
@@ -116,6 +127,8 @@ Les informations utiles de la réponse :
 | 500 et autres erreurs 5xx                      | Problème passager chez Google                                              | Réessayer plus tard                                              |
 
 « Réessayer plus tard », c'est attendre de plus en plus longtemps entre deux essais (1 seconde, puis 2, puis 4…), avec un nombre maximum d'essais ([guide des erreurs](https://ai.google.dev/gemini-api/docs/troubleshooting)).
+
+<div style="page-break-before: always;"></div>
 
 Les erreurs 400 et 503 ont été testées dans Postman :
 
@@ -289,6 +302,8 @@ Conseils alimentaires :
 
 Les textes sont recopiés tels quels, erreurs comprises s'il y en a : elles sont expliquées dans les versions testées et dans la partie 7.
 
+<div style="page-break-before: always;"></div>
+
 ### Les versions testées
 
 Six versions du prompt ont été testées, toujours avec les mêmes données. Chaque réponse est enregistrée comme exemple dans la collection Postman.
@@ -303,6 +318,8 @@ Six versions du prompt ont été testées, toujours avec les mêmes données. Ch
 | V4          | Retour de la règle de départ précise                                                   | L'IA calcule mal la plus longue séance et la semaine la plus chargée, et recopie l'exemple                                    |
 | V5 (finale) | L'application fournit ces deux valeurs. Plus de promesse de sécurité, plus d'exemple   | Plus longue séance respectée, plus de promesse ni de copie. La semaine la plus chargée est encore dépassée                    |
 | V6          | Sans limite par semaine, français soigné, conseils de course                           | Pas de progrès, et l'IA recopie les consignes dans sa réponse                                                                 |
+
+<div style="page-break-before: always;"></div>
 
 Ce que ces tests montrent :
 
@@ -375,6 +392,8 @@ Par défaut, le modèle utilise une température de 1 et un top P de 0,95 (voir 
 - **La clé API reste sur le serveur.** L'appel à Gemini doit passer par un serveur, jamais par le navigateur : une clé présente dans le code de l'application peut être récupérée par les utilisateurs ([clés API](https://ai.google.dev/gemini-api/docs/api-key)).
 - **Passer à l'offre payante** avant de proposer la fonctionnalité au public en Europe (voir la partie 2).
 - **Le prompt et le schéma sont prêts** : l'application n'a plus qu'à envoyer les données et à afficher la réponse.
+
+<div style="page-break-before: always;"></div>
 
 ### Estimation du temps
 
